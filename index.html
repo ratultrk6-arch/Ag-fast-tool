@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG RDK RATUL Download - Link Unlock Portal</title>
+  <style>
+    :root {
+      --bg-main: #060a14;
+      --bg-panel: #0b1324;
+      --bg-card: #0e182d;
+      --bg-input: #070d1a;
+      --blue: #1d6eff;
+      --blue-bright: #38bdf8;
+      --blue-glow: rgba(29, 110, 255, 0.35);
+      --red-btn: #c81e1e;
+      --red-hover: #dc2626;
+      --green-done: #0f5132;
+      --green-border: #198754;
+      --green-text: #75b798;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(59, 130, 246, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0d1d3d 0%, var(--bg-main) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d6eff, #22d3ee);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px var(--blue-glow);
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-name span {
+      color: var(--blue-bright);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .yt-pill-btn {
+      background: rgba(185, 28, 28, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .yt-pill-btn:hover {
+      background: rgba(220, 38, 38, 0.38);
+      color: #ffffff;
+    }
+
+    .gear-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gear-btn:hover {
+      border-color: var(--blue-bright);
+    }
+
+    .portal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .portal-badge {
+      display: inline-block;
+      background: rgba(29, 110, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--blue-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .portal-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .portal-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .progress-count {
+      color: var(--text-main);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #17233b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d6eff, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-info {
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .task-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .sub-btn {
+      background: var(--red-btn);
+      color: #ffffff;
+    }
+
+    .sub-btn:hover {
+      background: var(--red-hover);
+    }
+
+    .sub-btn.verifying {
+      background: #1e3a8a;
+      color: #bfdbfe;
+      cursor: wait;
+    }
+
+    .sub-btn.done {
+      background: var(--green-done);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      margin-top: 4px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: #141e33;
+      color: #64748b;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: not-allowed;
+      transition: all 0.25s ease;
+    }
+
+    .unlock-btn.ready {
+      cursor: pointer;
+      background: linear-gradient(135deg, #1d6eff, #0284c7);
+      border-color: rgba(125, 211, 252, 0.4);
+      color: #ffffff;
+      box-shadow: 0 10px 24px var(--blue-glow);
+    }
+
+    .unlock-btn.ready:hover {
+      filter: brightness(1.08);
+    }
+
+    .note-box {
+      margin-top: 14px;
+      background: rgba(14, 24, 45, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .note-box strong {
+      color: #cbd5e1;
+    }
+
+    .admin-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.85);
+      z-index: 9999;
+      padding: 14px;
+      overflow-y: auto;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .admin-backdrop.show {
+      display: flex;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .admin-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .admin-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: var(--blue-bright);
+    }
+
+    .manage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 10px;
+    }
+
+    .manage-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .add-task-btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .task-editor-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .remove-btn {
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .save-admin-btn {
+      flex: 1;
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-admin-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--green-text);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <div class="top-bar">
+      <div class="brand-left">
+        <div class="logo-box">AR</div>
+        <div class="brand-name">AG RDK <span>RATUL</span></div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="yt-pill-btn" id="topYtBtn">
+          <span>▶</span>
+          <span>YouTube</span>
+        </button>
+        <button type="button" class="gear-btn" id="openSettingsBtn" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <div class="portal-card">
+      <div class="portal-badge">LINK UNLOCK PORTAL</div>
+      <h1 class="portal-title">AG RDK RATUL Download</h1>
+      <p class="portal-sub">
+        Complete the tasks below to unlock your download link automatically.
+      </p>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Unlock Progress</span>
+          <span class="progress-count" id="progressText">0/2</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="tasksContainer"></div>
+
+      <button type="button" class="unlock-btn" id="unlockBtn">
+        Locked • 2 tasks left
+      </button>
+
+      <div class="note-box">
+        <strong>Verification Note:</strong> The portal checks clicks and elapsed time. It does not verify YouTube subscriptions, likes, or views.
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-backdrop" id="adminBackdrop">
+    <div class="admin-modal">
+      <div class="admin-head">
+        <h2>Admin Panel</h2>
+        <button type="button" class="close-btn" id="closeAdminBtn">✕</button>
+      </div>
+      <p class="admin-sub">
+        Apply changes for this session, or export a configured page to keep them.
+      </p>
+
+      <div class="field-group">
+        <label for="adminDownloadUrl">Destination Download URL</label>
+        <input type="url" id="adminDownloadUrl" placeholder="https://www.mediafire.com/..." />
+      </div>
+
+      <div class="field-group">
+        <label for="adminYtUrl">YouTube Channel URL</label>
+        <input type="url" id="adminYtUrl" placeholder="https://www.youtube.com" />
+      </div>
+
+      <div class="manage-header">
+        <h3>Manage Tasks</h3>
+        <button type="button" class="add-task-btn" id="addTaskBtn">+ Add Task</button>
+      </div>
+
+      <div id="taskEditorsContainer"></div>
+
+      <div class="admin-footer">
+        <button type="button" class="save-admin-btn" id="saveAdminBtn">Apply Changes</button>
+        <button type="button" class="reset-admin-btn" id="resetAdminBtn">Reset Progress</button>
+      </div>
+
+      <div class="admin-status" id="adminStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SETTINGS_PASSWORD = "ratulato1";
+      const CONFIG_STORAGE_KEY = "ag_rdk_ratul_portal_v4";
+      const DONE_STORAGE_KEY = "ag_rdk_ratul_done_v4";
+
+      const DEFAULT_CONFIG = {
+        downloadUrl: "https://www.mediafire.com/file/kri93vwfp0b477y/AG+TOOL+V6.1.apk/file",
+        youtubeUrl: "https://www.youtube.com",
+        tasks: [
+          {
+            id: "sub_task_1",
+            title: "Subscribe to AG RDK RATUL",
+            buttonLabel: "Subscribe",
+            url: "https://www.youtube.com",
+            mode: "TIMED",
+            waitTime: 5
+          },
+          {
+            id: "sub_task_2",
+            title: "Subscribe Backup Channel",
+            buttonLabel: "Subscribe",
+            url: "https://www.youtube.com",
+            mode: "TIMED",
+            waitTime: 5
+          }
+        ]
+      };
+
+      let config = loadConfig();
+      let completedTaskIds = loadCompletedTasks();
+      let isAdminUnlocked = false;
+      const activeTimers = {};
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          const parsed = JSON.parse(raw);
+          return {
+            downloadUrl: parsed.downloadUrl || DEFAULT_CONFIG.downloadUrl,
+            youtubeUrl: parsed.youtubeUrl || DEFAULT_CONFIG.youtubeUrl,
+            tasks: Array.isArray(parsed.tasks) && parsed.tasks.length > 0
+              ? parsed.tasks
+              : cloneDefault().tasks
+          };
+        } catch (e) {
+          return cloneDefault();
+        }
+      }
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      }
+
+      function loadCompletedTasks() {
+        try {
+          const raw = localStorage.getItem(DONE_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCompletedTasks() {
+        try {
+          localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify(completedTaskIds));
+        } catch (e) {}
+      }
+
+      function saveConfigToStorage() {
+        try {
+          localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
+        } catch (e) {}
+      }
+
+      function openUrl(url) {
+        if (!url) return;
+        const win = window.open(url, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = url;
+        }
+      }
+
+      function renderPortal() {
+        const container = document.getElementById("tasksContainer");
+        const progressText = document.getElementById("progressText");
+        const progressFill = document.getElementById("progressFill");
+        const unlockBtn = document.getElementById("unlockBtn");
+
+        const total = config.tasks.length;
+        const validDone = config.tasks.filter(function (t) {
+          return completedTaskIds.indexOf(t.id) !== -1;
+        }).length;
+        const percent = total > 0 ? Math.round((validDone / total) * 100) : 0;
+
+        progressText.textContent = validDone + "/" + total;
+        progressFill.style.width = percent + "%";
+
+        container.innerHTML = "";
+
+        config.tasks.forEach(function (task) {
+          const isDone = completedTaskIds.indexOf(task.id) !== -1;
+          const timerObj = activeTimers[task.id];
+
+          const card = document.createElement("div");
+          card.className = "task-card";
+
+          const info = document.createElement("div");
+          info.className = "task-info";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "task-title";
+          titleEl.textContent = task.title || "Subscribe";
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "task-meta";
+          const waitSec = Number(task.waitTime) > 0 ? Number(task.waitTime) : 5;
+          metaEl.textContent = task.mode === "INSTANT" ? "TAP TO OPEN" : "TIMED • " + waitSec + "S";
+
+          info.appendChild(titleEl);
+          info.appendChild(metaEl);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "action-btn sub-btn";
+
+          if (isDone) {
+            btn.className += " done";
+            btn.textContent = "✓ Done";
+          } else if (timerObj) {
+            btn.className += " verifying";
+            btn.textContent = "Wait " + timerObj.left + "s";
+          } else {
+            btn.textContent = task.buttonLabel || "Subscribe";
+          }
+
+          btn.addEventListener("click", function () {
+            startTask(task);
+          });
+
+          card.appendChild(info);
+          card.appendChild(btn);
+          container.appendChild(card);
+        });
+
+        const remaining = Math.max(0, total - validDone);
+        if (total > 0 && remaining === 0) {
+          unlockBtn.className = "unlock-btn ready";
+          unlockBtn.textContent = "⬇️ Unlock Download Link";
+        } else {
+          unlockBtn.className = "unlock-btn";
+          unlockBtn.textContent = remaining === 1
+            ? "Locked • 1 task left"
+            : "Locked • " + remaining + " tasks left";
+        }
+      }
+
+      function startTask(task) {
+        if (task.url) {
+          openUrl(task.url);
+        }
+
+        if (completedTaskIds.indexOf(task.id) !== -1) {
+          return;
+        }
+
+        if (task.mode === "INSTANT") {
+          markTaskCompleted(task.id);
+          return;
+        }
+
+        if (activeTimers[task.id]) {
+          return;
+        }
+
+        let left = Number(task.waitTime) > 0 ? Number(task.waitTime) : 5;
+        activeTimers[task.id] = { left: left };
+        renderPortal();
+
+        const interval = setInterval(function () {
+          left -= 1;
+          if (left > 0) {
+            activeTimers[task.id].left = left;
+            renderPortal();
+          } else {
+            clearInterval(interval);
+            delete activeTimers[task.id];
+            markTaskCompleted(task.id);
+          }
+        }, 1000);
+      }
+
+      function markTaskCompleted(taskId) {
+        if (completedTaskIds.indexOf(taskId) === -1) {
+          completedTaskIds.push(taskId);
+          saveCompletedTasks();
+        }
+        renderPortal();
+      }
+
+      function handleDownloadClick() {
+        const total = config.tasks.length;
+        const validDone = config.tasks.filter(function (t) {
+          return completedTaskIds.indexOf(t.id) !== -1;
+        }).length;
+
+        if (total === 0 || validDone < total) {
+          alert("আগে সব Subscribe টাস্ক সম্পন্ন করুন!");
+          return;
+        }
+
+        if (!config.downloadUrl) {
+          alert("Download URL সেট করা নেই!");
+          return;
+        }
+
+        openUrl(config.downloadUrl);
+      }
+
+      function requestAdminAccess() {
+        const entered = prompt("Settings খুলতে পাসওয়ার্ড দিন:");
+        if (entered === null) return;
+        if (entered !== SETTINGS_PASSWORD) {
+          alert("ভুল পাসওয়ার্ড!");
+          return;
+        }
+        isAdminUnlocked = true;
+        showAdminPanel();
+      }
+
+      function showAdminPanel() {
+        if (!isAdminUnlocked) {
+          requestAdminAccess();
+          return;
+        }
+        document.getElementById("adminDownloadUrl").value = config.downloadUrl || "";
+        document.getElementById("adminYtUrl").value = config.youtubeUrl || "";
+        document.getElementById("adminStatus").textContent = "";
+        renderTaskEditors();
+        document.getElementById("adminBackdrop").className = "admin-backdrop show";
+      }
+
+      function hideAdminPanel() {
+        isAdminUnlocked = false;
+        document.getElementById("adminBackdrop").className = "admin-backdrop";
+      }
+
+      function renderTaskEditors() {
+        const editorsWrap = document.getElementById("taskEditorsContainer");
+        editorsWrap.innerHTML = "";
+
+        config.tasks.forEach(function (task, idx) {
+          const box = document.createElement("div");
+          box.className = "task-editor-box";
+
+          const g1 = document.createElement("div");
+          g1.className = "field-group";
+          const l1 = document.createElement("label");
+          l1.textContent = "Task Title";
+          const i1 = document.createElement("input");
+          i1.type = "text";
+          i1.className = "ed-title";
+          i1.value = task.title || "";
+          g1.appendChild(l1);
+          g1.appendChild(i1);
+
+          const g2 = document.createElement("div");
+          g2.className = "field-group";
+          const l2 = document.createElement("label");
+          l2.textContent = "Button Label";
+          const i2 = document.createElement("input");
+          i2.type = "text";
+          i2.className = "ed-label";
+          i2.value = task.buttonLabel || "Subscribe";
+          g2.appendChild(l2);
+          g2.appendChild(i2);
+
+          const g3 = document.createElement("div");
+          g3.className = "field-group";
+          const l3 = document.createElement("label");
+          l3.textContent = "Task URL";
+          const i3 = document.createElement("input");
+          i3.type = "url";
+          i3.className = "ed-url";
+          i3.value = task.url || "";
+          g3.appendChild(l3);
+          g3.appendChild(i3);
+
+          const g4 = document.createElement("div");
+          g4.className = "field-group";
+          const l4 = document.createElement("label");
+          l4.textContent = "Verification Mode";
+          const sel = document.createElement("select");
+          sel.className = "ed-mode";
+
+          const optTimed = document.createElement("option");
+          optTimed.value = "TIMED";
+          optTimed.textContent = "Timed Check";
+          if (task.mode !== "INSTANT") optTimed.selected = true;
+
+          const optInstant = document.createElement("option");
+          optInstant.value = "INSTANT";
+          optInstant.textContent = "Instant Check";
+          if (task.mode === "INSTANT") optInstant.selected = true;
+
+          sel.appendChild(optTimed);
+          sel.appendChild(optInstant);
+          g4.appendChild(l4);
+          g4.appendChild(sel);
+
+          const g5 = document.createElement("div");
+          g5.className = "field-group";
+          const l5 = document.createElement("label");
+          l5.textContent = "Wait Time (seconds)";
+          const i5 = document.createElement("input");
+          i5.type = "number";
+          i5.min = "1";
+          i5.max = "120";
+          i5.className = "ed-wait";
+          i5.value = String(Number(task.waitTime) > 0 ? Number(task.waitTime) : 5);
+          g5.appendChild(l5);
+          g5.appendChild(i5);
+
+          const remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.className = "remove-btn";
+          remBtn.textContent = "Remove Task";
+          remBtn.addEventListener("click", function () {
+            collectEditorsIntoConfig();
+            if (config.tasks.length <= 1) {
+              document.getElementById("adminStatus").textContent = "অন্তত ১টি Subscribe টাস্ক থাকতে হবে।";
+              return;
+            }
+            config.tasks.splice(idx, 1);
+            renderTaskEditors();
+          });
+
+          box.appendChild(g1);
+          box.appendChild(g2);
+          box.appendChild(g3);
+          box.appendChild(g4);
+          box.appendChild(g5);
+          box.appendChild(remBtn);
+
+          editorsWrap.appendChild(box);
+        });
+      }
+
+      function collectEditorsIntoConfig() {
+        const titles = document.querySelectorAll(".ed-title");
+        const labels = document.querySelectorAll(".ed-label");
+        const urls = document.querySelectorAll(".ed-url");
+        const modes = document.querySelectorAll(".ed-mode");
+        const waits = document.querySelectorAll(".ed-wait");
+
+        const updatedTasks = [];
+        for (let i = 0; i < titles.length; i++) {
+          const existingId = config.tasks[i] ? config.tasks[i].id : "sub_task_" + Date.now() + "_" + i;
+          updatedTasks.push({
+            id: existingId,
+            title: (titles[i].value || "").trim() || "Subscribe",
+            buttonLabel: (labels[i].value || "").trim() || "Subscribe",
+            url: (urls[i].value || "").trim() || "https://www.youtube.com",
+            mode: modes[i].value || "TIMED",
+            waitTime: Math.max(1, Number(waits[i].value) || 5)
+          });
+        }
+
+        config.downloadUrl = (document.getElementById("adminDownloadUrl").value || "").trim();
+        config.youtubeUrl = (document.getElementById("adminYtUrl").value || "").trim();
+        config.tasks = updatedTasks.length > 0 ? updatedTasks : cloneDefault().tasks;
+      }
+
+      document.getElementById("topYtBtn").addEventListener("click", function () {
+        openUrl(config.youtubeUrl || "https://www.youtube.com");
+      });
+
+      document.getElementById("openSettingsBtn").addEventListener("click", requestAdminAccess);
+      document.getElementById("closeAdminBtn").addEventListener("click", hideAdminPanel);
+      document.getElementById("unlockBtn").addEventListener("click", handleDownloadClick);
+
+      document.getElementById("addTaskBtn").addEventListener("click", function () {
+        collectEditorsIntoConfig();
+        config.tasks.push({
+          id: "sub_task_" + Date.now(),
+          title: "Subscribe Another Channel",
+          buttonLabel: "Subscribe",
+          url: config.youtubeUrl || "https://www.youtube.com",
+          mode: "TIMED",
+          waitTime: 5
+        });
+        renderTaskEditors();
+      });
+
+      document.getElementById("saveAdminBtn").addEventListener("click", function () {
+        collectEditorsIntoConfig();
+        saveConfigToStorage();
+        completedTaskIds = completedTaskIds.filter(function (id) {
+          return config.tasks.some(function (t) {
+            return t.id === id;
+          });
+        });
+        saveCompletedTasks();
+        renderPortal();
+        document.getElementById("adminStatus").textContent = "পরিবর্তনগুলো সেভ করা হয়েছে!";
+      });
+
+      document.getElementById("resetAdminBtn").addEventListener("click", function () {
+        completedTaskIds = [];
+        Object.keys(activeTimers).forEach(function (key) {
+          delete activeTimers[key];
+        });
+        saveCompletedTasks();
+        renderPortal();
+        document.getElementById("adminStatus").textContent = "টাস্ক প্রোগ্রেস রিসেট করা হয়েছে।";
+      });
+
+      renderPortal();
+    })();
+  </script>
+</body>
+</html>

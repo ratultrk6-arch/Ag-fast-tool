@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="monetag" content="b32d88fdcbf97c416b1c8b1854df6274">
   <title>AG RDK RATUL Download - Link Unlock Portal</title>
   <style>
     :root {
@@ -785,10 +786,10 @@
       }
 
       function requestAdminAccess() {
-        const entered = prompt("Settings খুলতে পাসওয়ার্ড দিন:");
+        const entered = prompt("Settings খুলতে পাসওয়ার্ড দিন:");
         if (entered === null) return;
         if (entered !== SETTINGS_PASSWORD) {
-          alert("ভুল পাসওয়ার্ড!");
+          alert("ভুল পাসওয়ার্ড!");
           return;
         }
         isAdminUnlocked = true;
@@ -969,7 +970,7 @@
         });
         saveCompletedTasks();
         renderPortal();
-        document.getElementById("adminStatus").textContent = "পরিবর্তনগুলো সেভ করা হয়েছে!";
+        document.getElementById("adminStatus").textContent = "পরিবর্তনগুলো সেভ করা হয়েছে!";
       });
 
       document.getElementById("resetAdminBtn").addEventListener("click", function () {
@@ -979,7 +980,7 @@
         });
         saveCompletedTasks();
         renderPortal();
-        document.getElementById("adminStatus").textContent = "টাস্ক প্রোগ্রেস রিসেট করা হয়েছে।";
+        document.getElementById("adminStatus").textContent = "টাস্ক প্রোগ্রেস রিসেট করা হয়েছে।";
       });
 
       renderPortal();

@@ -10,7 +10,6 @@
       --bg-main: #060a14;
       --bg-panel: #0b1324;
       --bg-card: #0e182d;
-      --bg-input: #070d1a;
       --blue: #1d6eff;
       --blue-bright: #38bdf8;
       --blue-glow: rgba(29, 110, 255, 0.35);
@@ -22,7 +21,6 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border-soft: rgba(56, 189, 248, 0.16);
-      --border-strong: rgba(59, 130, 246, 0.35);
     }
 
     * {
@@ -121,24 +119,6 @@
     .yt-pill-btn:hover {
       background: rgba(220, 38, 38, 0.38);
       color: #ffffff;
-    }
-
-    .gear-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      font-size: 16px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gear-btn:hover {
-      border-color: var(--blue-bright);
     }
 
     .portal-card {
@@ -319,175 +299,6 @@
     .note-box strong {
       color: #cbd5e1;
     }
-
-    .admin-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 15, 0.85);
-      z-index: 9999;
-      padding: 14px;
-      overflow-y: auto;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .admin-backdrop.show {
-      display: flex;
-    }
-
-    .admin-modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    }
-
-    .admin-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .admin-head h2 {
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .admin-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 16px;
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 11px 12px;
-      color: var(--text-main);
-      font-size: 13px;
-    }
-
-    .field-group input:focus,
-    .field-group select:focus {
-      outline: none;
-      border-color: var(--blue-bright);
-    }
-
-    .manage-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 16px 0 10px;
-    }
-
-    .manage-header h3 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .add-task-btn {
-      background: var(--blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .task-editor-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .remove-btn {
-      background: rgba(127, 29, 29, 0.35);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      color: #fca5a5;
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-footer {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .save-admin-btn {
-      flex: 1;
-      background: var(--blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 11px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .save-admin-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    .reset-admin-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-muted);
-      border-radius: 11px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-status {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--green-text);
-      min-height: 16px;
-      word-break: break-word;
-    }
   </style>
 </head>
 <body>
@@ -502,7 +313,6 @@
           <span>▶</span>
           <span>YouTube</span>
         </button>
-        <button type="button" class="gear-btn" id="openSettingsBtn" title="Settings">⚙️</button>
       </div>
     </div>
 
@@ -535,105 +345,35 @@
     </div>
   </div>
 
-  <div class="admin-backdrop" id="adminBackdrop">
-    <div class="admin-modal">
-      <div class="admin-head">
-        <h2>Admin Panel</h2>
-        <button type="button" class="close-btn" id="closeAdminBtn">✕</button>
-      </div>
-      <p class="admin-sub">
-        Changes applied here will automatically update live for all visitors!
-      </p>
-
-      <div class="field-group">
-        <label for="adminDownloadUrl">Destination Download URL</label>
-        <input type="url" id="adminDownloadUrl" placeholder="https://www.mediafire.com/..." />
-      </div>
-
-      <div class="field-group">
-        <label for="adminYtUrl">YouTube Channel URL</label>
-        <input type="url" id="adminYtUrl" placeholder="https://www.youtube.com" />
-      </div>
-
-      <div class="manage-header">
-        <h3>Manage Tasks</h3>
-        <button type="button" class="add-task-btn" id="addTaskBtn">+ Add Task</button>
-      </div>
-
-      <div id="taskEditorsContainer"></div>
-
-      <div class="admin-footer">
-        <button type="button" class="save-admin-btn" id="saveAdminBtn">Apply Changes</button>
-        <button type="button" class="reset-admin-btn" id="resetAdminBtn">Reset Progress</button>
-      </div>
-
-      <div class="admin-status" id="adminStatus"></div>
-    </div>
-  </div>
-
   <script>
     (function () {
-      const SETTINGS_PASSWORD = "ratulato1";
-      const JSONBIN_BIN_ID = "6b279ba21b791d55a1005408";
-      const JSONBIN_MASTER_KEY = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEFpg1X0hOPwhP0pcT.dSz4qNy".replace("Fpg", "Fpg");
-      const JSONBIN_MASTER_KEY_FINAL = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEFpg1X0hOPwhP0pcT.dSz4qNy";
-      const JSONBIN_URL = "https://api.jsonbin.io/v3/b/" + JSONBIN_BIN_ID;
+      const DONE_STORAGE_KEY = "ag_rdk_ratul_done_v63";
 
-      const CONFIG_STORAGE_KEY = "ag_rdk_ratul_portal_v4";
-      const DONE_STORAGE_KEY = "ag_rdk_ratul_done_v4";
-
-      const DEFAULT_CONFIG = {
-        downloadUrl: "https://www.mediafire.com/file/kri93vwfp0b477y/AG+TOOL+V6.1.apk/file",
-        youtubeUrl: "https://www.youtube.com",
+      const CONFIG = {
+        downloadUrl: "https://www.mediafire.com/file/tj7bjloigsryomv/AG+TOOL+V6.3.apk/file",
+        youtubeUrl: "https://www.youtube.com/@RDKRATUL10kn",
         tasks: [
           {
             id: "sub_task_1",
             title: "Subscribe to AG RDK RATUL",
             buttonLabel: "Subscribe",
-            url: "https://www.youtube.com",
+            url: "https://www.youtube.com/@RDKRATUL10kn",
             mode: "TIMED",
             waitTime: 5
           },
           {
             id: "sub_task_2",
-            title: "Subscribe Backup Channel",
+            title: "Subscribe to RDK Ratul",
             buttonLabel: "Subscribe",
-            url: "https://www.youtube.com",
+            url: "https://www.youtube.com/@RDKratul2.0",
             mode: "TIMED",
             waitTime: 5
           }
         ]
       };
 
-      let config = loadLocalConfig();
       let completedTaskIds = loadCompletedTasks();
-      let isAdminUnlocked = false;
       const activeTimers = {};
-
-      function loadLocalConfig() {
-        try {
-          const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
-          if (!raw) return cloneDefault();
-          const parsed = JSON.parse(raw);
-          return normalizeConfig(parsed);
-        } catch (e) {
-          return cloneDefault();
-        }
-      }
-
-      function normalizeConfig(parsed) {
-        return {
-          downloadUrl: (parsed && parsed.downloadUrl) || DEFAULT_CONFIG.downloadUrl,
-          youtubeUrl: (parsed && parsed.youtubeUrl) || DEFAULT_CONFIG.youtubeUrl,
-          tasks: (parsed && Array.isArray(parsed.tasks) && parsed.tasks.length > 0)
-            ? parsed.tasks
-            : cloneDefault().tasks
-        };
-      }
-
-      function cloneDefault() {
-        return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-      }
 
       function loadCompletedTasks() {
         try {
@@ -650,53 +390,6 @@
         } catch (e) {}
       }
 
-      function saveConfigToLocal() {
-        try {
-          localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
-        } catch (e) {}
-      }
-
-      async function fetchRemoteConfig() {
-        try {
-          const res = await fetch(JSONBIN_URL + "/latest", {
-            method: "GET",
-            headers: {
-              "X-Master-Key": JSONBIN_MASTER_KEY_FINAL
-            },
-            cache: "no-store"
-          });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.record) {
-            config = normalizeConfig(data.record);
-            saveConfigToLocal();
-            completedTaskIds = completedTaskIds.filter(function (id) {
-              return config.tasks.some(function (t) {
-                return t.id === id;
-              });
-            });
-            saveCompletedTasks();
-            renderPortal();
-          }
-        } catch (e) {}
-      }
-
-      async function saveRemoteConfig(newConfig) {
-        const res = await fetch(JSONBIN_URL, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": JSONBIN_MASTER_KEY_FINAL
-          },
-          body: JSON.stringify(newConfig)
-        });
-        if (!res.ok) {
-          const errText = await res.text().catch(function () { return ""; });
-          throw new Error("HTTP " + res.status + " " + errText);
-        }
-        return await res.json();
-      }
-
       function openUrl(url) {
         if (!url) return;
         const win = window.open(url, "_blank", "noopener,noreferrer");
@@ -711,8 +404,8 @@
         const progressFill = document.getElementById("progressFill");
         const unlockBtn = document.getElementById("unlockBtn");
 
-        const total = config.tasks.length;
-        const validDone = config.tasks.filter(function (t) {
+        const total = CONFIG.tasks.length;
+        const validDone = CONFIG.tasks.filter(function (t) {
           return completedTaskIds.indexOf(t.id) !== -1;
         }).length;
         const percent = total > 0 ? Math.round((validDone / total) * 100) : 0;
@@ -722,7 +415,7 @@
 
         container.innerHTML = "";
 
-        config.tasks.forEach(function (task) {
+        CONFIG.tasks.forEach(function (task) {
           const isDone = completedTaskIds.indexOf(task.id) !== -1;
           const timerObj = activeTimers[task.id];
 
@@ -734,12 +427,11 @@
 
           const titleEl = document.createElement("div");
           titleEl.className = "task-title";
-          titleEl.textContent = task.title || "Subscribe";
+          titleEl.textContent = task.title;
 
           const metaEl = document.createElement("div");
           metaEl.className = "task-meta";
-          const waitSec = Number(task.waitTime) > 0 ? Number(task.waitTime) : 5;
-          metaEl.textContent = task.mode === "INSTANT" ? "TAP TO OPEN" : "TIMED • " + waitSec + "S";
+          metaEl.textContent = task.mode === "INSTANT" ? "TAP TO OPEN" : "TIMED • " + task.waitTime + "S";
 
           info.appendChild(titleEl);
           info.appendChild(metaEl);
@@ -755,7 +447,7 @@
             btn.className += " verifying";
             btn.textContent = "Wait " + timerObj.left + "s";
           } else {
-            btn.textContent = task.buttonLabel || "Subscribe";
+            btn.textContent = task.buttonLabel;
           }
 
           btn.addEventListener("click", function () {
@@ -788,11 +480,6 @@
           return;
         }
 
-        if (task.mode === "INSTANT") {
-          markTaskCompleted(task.id);
-          return;
-        }
-
         if (activeTimers[task.id]) {
           return;
         }
@@ -809,22 +496,18 @@
           } else {
             clearInterval(interval);
             delete activeTimers[task.id];
-            markTaskCompleted(task.id);
+            if (completedTaskIds.indexOf(task.id) === -1) {
+              completedTaskIds.push(task.id);
+              saveCompletedTasks();
+            }
+            renderPortal();
           }
         }, 1000);
       }
 
-      function markTaskCompleted(taskId) {
-        if (completedTaskIds.indexOf(taskId) === -1) {
-          completedTaskIds.push(taskId);
-          saveCompletedTasks();
-        }
-        renderPortal();
-      }
-
       function handleDownloadClick() {
-        const total = config.tasks.length;
-        const validDone = config.tasks.filter(function (t) {
+        const total = CONFIG.tasks.length;
+        const validDone = CONFIG.tasks.filter(function (t) {
           return completedTaskIds.indexOf(t.id) !== -1;
         }).length;
 
@@ -833,233 +516,16 @@
           return;
         }
 
-        if (!config.downloadUrl) {
-          alert("Download URL সেট করা নেই!");
-          return;
-        }
-
-        openUrl(config.downloadUrl);
-      }
-
-      function requestAdminAccess() {
-        const entered = prompt("Settings খুলতে পাসওয়ার্ড দিন:");
-        if (entered === null) return;
-        if (entered !== SETTINGS_PASSWORD) {
-          alert("ভুল পাসওয়ার্ড!");
-          return;
-        }
-        isAdminUnlocked = true;
-        showAdminPanel();
-      }
-
-      function showAdminPanel() {
-        if (!isAdminUnlocked) {
-          requestAdminAccess();
-          return;
-        }
-        document.getElementById("adminDownloadUrl").value = config.downloadUrl || "";
-        document.getElementById("adminYtUrl").value = config.youtubeUrl || "";
-        document.getElementById("adminStatus").textContent = "";
-        renderTaskEditors();
-        document.getElementById("adminBackdrop").className = "admin-backdrop show";
-      }
-
-      function hideAdminPanel() {
-        isAdminUnlocked = false;
-        document.getElementById("adminBackdrop").className = "admin-backdrop";
-      }
-
-      function renderTaskEditors() {
-        const editorsWrap = document.getElementById("taskEditorsContainer");
-        editorsWrap.innerHTML = "";
-
-        config.tasks.forEach(function (task, idx) {
-          const box = document.createElement("div");
-          box.className = "task-editor-box";
-
-          const g1 = document.createElement("div");
-          g1.className = "field-group";
-          const l1 = document.createElement("label");
-          l1.textContent = "Task Title";
-          const i1 = document.createElement("input");
-          i1.type = "text";
-          i1.className = "ed-title";
-          i1.value = task.title || "";
-          g1.appendChild(l1);
-          g1.appendChild(i1);
-
-          const g2 = document.createElement("div");
-          g2.className = "field-group";
-          const l2 = document.createElement("label");
-          l2.textContent = "Button Label";
-          const i2 = document.createElement("input");
-          i2.type = "text";
-          i2.className = "ed-label";
-          i2.value = task.buttonLabel || "Subscribe";
-          g2.appendChild(l2);
-          g2.appendChild(i2);
-
-          const g3 = document.createElement("div");
-          g3.className = "field-group";
-          const l3 = document.createElement("label");
-          l3.textContent = "Task URL";
-          const i3 = document.createElement("input");
-          i3.type = "url";
-          i3.className = "ed-url";
-          i3.value = task.url || "";
-          g3.appendChild(l3);
-          g3.appendChild(i3);
-
-          const g4 = document.createElement("div");
-          g4.className = "field-group";
-          const l4 = document.createElement("label");
-          l4.textContent = "Verification Mode";
-          const sel = document.createElement("select");
-          sel.className = "ed-mode";
-
-          const optTimed = document.createElement("option");
-          optTimed.value = "TIMED";
-          optTimed.textContent = "Timed Check";
-          if (task.mode !== "INSTANT") optTimed.selected = true;
-
-          const optInstant = document.createElement("option");
-          optInstant.value = "INSTANT";
-          optInstant.textContent = "Instant Check";
-          if (task.mode === "INSTANT") optInstant.selected = true;
-
-          sel.appendChild(optTimed);
-          sel.appendChild(optInstant);
-          g4.appendChild(l4);
-          g4.appendChild(sel);
-
-          const g5 = document.createElement("div");
-          g5.className = "field-group";
-          const l5 = document.createElement("label");
-          l5.textContent = "Wait Time (seconds)";
-          const i5 = document.createElement("input");
-          i5.type = "number";
-          i5.min = "1";
-          i5.max = "120";
-          i5.className = "ed-wait";
-          i5.value = String(Number(task.waitTime) > 0 ? Number(task.waitTime) : 5);
-          g5.appendChild(l5);
-          g5.appendChild(i5);
-
-          const remBtn = document.createElement("button");
-          remBtn.type = "button";
-          remBtn.className = "remove-btn";
-          remBtn.textContent = "Remove Task";
-          remBtn.addEventListener("click", function () {
-            collectEditorsIntoConfig();
-            if (config.tasks.length <= 1) {
-              document.getElementById("adminStatus").textContent = "অন্তত ১টি Subscribe টাস্ক থাকতে হবে।";
-              return;
-            }
-            config.tasks.splice(idx, 1);
-            renderTaskEditors();
-          });
-
-          box.appendChild(g1);
-          box.appendChild(g2);
-          box.appendChild(g3);
-          box.appendChild(g4);
-          box.appendChild(g5);
-          box.appendChild(remBtn);
-
-          editorsWrap.appendChild(box);
-        });
-      }
-
-      function collectEditorsIntoConfig() {
-        const titles = document.querySelectorAll(".ed-title");
-        const labels = document.querySelectorAll(".ed-label");
-        const urls = document.querySelectorAll(".ed-url");
-        const modes = document.querySelectorAll(".ed-mode");
-        const waits = document.querySelectorAll(".ed-wait");
-
-        const updatedTasks = [];
-        for (let i = 0; i < titles.length; i++) {
-          const existingId = config.tasks[i] ? config.tasks[i].id : "sub_task_" + Date.now() + "_" + i;
-          updatedTasks.push({
-            id: existingId,
-            title: (titles[i].value || "").trim() || "Subscribe",
-            buttonLabel: (labels[i].value || "").trim() || "Subscribe",
-            url: (urls[i].value || "").trim() || "https://www.youtube.com",
-            mode: modes[i].value || "TIMED",
-            waitTime: Math.max(1, Number(waits[i].value) || 5)
-          });
-        }
-
-        config.downloadUrl = (document.getElementById("adminDownloadUrl").value || "").trim();
-        config.youtubeUrl = (document.getElementById("adminYtUrl").value || "").trim();
-        config.tasks = updatedTasks.length > 0 ? updatedTasks : cloneDefault().tasks;
+        openUrl(CONFIG.downloadUrl);
       }
 
       document.getElementById("topYtBtn").addEventListener("click", function () {
-        openUrl(config.youtubeUrl || "https://www.youtube.com");
+        openUrl(CONFIG.youtubeUrl);
       });
 
-      document.getElementById("openSettingsBtn").addEventListener("click", requestAdminAccess);
-      document.getElementById("closeAdminBtn").addEventListener("click", hideAdminPanel);
       document.getElementById("unlockBtn").addEventListener("click", handleDownloadClick);
 
-      document.getElementById("addTaskBtn").addEventListener("click", function () {
-        collectEditorsIntoConfig();
-        config.tasks.push({
-          id: "sub_task_" + Date.now(),
-          title: "Subscribe Another Channel",
-          buttonLabel: "Subscribe",
-          url: config.youtubeUrl || "https://www.youtube.com",
-          mode: "TIMED",
-          waitTime: 5
-        });
-        renderTaskEditors();
-      });
-
-      document.getElementById("saveAdminBtn").addEventListener("click", async function () {
-        const saveBtn = document.getElementById("saveAdminBtn");
-        const statusEl = document.getElementById("adminStatus");
-
-        collectEditorsIntoConfig();
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Saving...";
-        statusEl.style.color = "#38bdf8";
-        statusEl.textContent = "সবার জন্য আপডেট সেভ হচ্ছে...";
-
-        try {
-          await saveRemoteConfig(config);
-          saveConfigToLocal();
-          completedTaskIds = completedTaskIds.filter(function (id) {
-            return config.tasks.some(function (t) {
-              return t.id === id;
-            });
-          });
-          saveCompletedTasks();
-          renderPortal();
-          statusEl.style.color = "#75b798";
-          statusEl.textContent = "সফলভাবে সেভ হয়েছে! এখন সবার কাছেই নতুন লিংক দেখাবে।";
-        } catch (err) {
-          statusEl.style.color = "#fca5a5";
-          statusEl.textContent = "সেভ হয়নি (" + (err.message || "Error") + ")";
-        } finally {
-          saveBtn.disabled = false;
-          saveBtn.textContent = "Apply Changes";
-        }
-      });
-
-      document.getElementById("resetAdminBtn").addEventListener("click", function () {
-        completedTaskIds = [];
-        Object.keys(activeTimers).forEach(function (key) {
-          delete activeTimers[key];
-        });
-        saveCompletedTasks();
-        renderPortal();
-        document.getElementById("adminStatus").style.color = "#75b798";
-        document.getElementById("adminStatus").textContent = "টাস্ক প্রোগ্রেস রিসেট করা হয়েছে।";
-      });
-
       renderPortal();
-      fetchRemoteConfig();
     })();
   </script>
 </body>

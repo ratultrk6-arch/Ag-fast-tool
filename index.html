@@ -465,6 +465,11 @@
       cursor: pointer;
     }
 
+    .save-admin-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .reset-admin-btn {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -536,7 +541,7 @@
         <button type="button" class="close-btn" id="closeAdminBtn">✕</button>
       </div>
       <p class="admin-sub">
-        Apply changes for this session, or export a configured page to keep them.
+        Changes applied here will automatically update live for all visitors!
       </p>
 
       <div class="field-group">
@@ -568,6 +573,10 @@
   <script>
     (function () {
       const SETTINGS_PASSWORD = "ratulato1";
+      const JSONBIN_BIN_ID = "6b279ba21b791d35a1003408";
+      const JSONBIN_MASTER_KEY = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEfpg1X0hOPwhP0pcT.dSz4qNy";
+      const JSONBIN_URL = "https://api.jsonbin.io/v3/b/" + JSONBIN_BIN_ID;
+
       const CONFIG_STORAGE_KEY = "ag_rdk_ratul_portal_v4";
       const DONE_STORAGE_KEY = "ag_rdk_ratul_done_v4";
 
@@ -594,26 +603,30 @@
         ]
       };
 
-      let config = loadConfig();
+      let config = loadLocalConfig();
       let completedTaskIds = loadCompletedTasks();
       let isAdminUnlocked = false;
       const activeTimers = {};
 
-      function loadConfig() {
+      function loadLocalConfig() {
         try {
           const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
           if (!raw) return cloneDefault();
           const parsed = JSON.parse(raw);
-          return {
-            downloadUrl: parsed.downloadUrl || DEFAULT_CONFIG.downloadUrl,
-            youtubeUrl: parsed.youtubeUrl || DEFAULT_CONFIG.youtubeUrl,
-            tasks: Array.isArray(parsed.tasks) && parsed.tasks.length > 0
-              ? parsed.tasks
-              : cloneDefault().tasks
-          };
+          return normalizeConfig(parsed);
         } catch (e) {
           return cloneDefault();
         }
+      }
+
+      function normalizeConfig(parsed) {
+        return {
+          downloadUrl: (parsed && parsed.downloadUrl) || DEFAULT_CONFIG.downloadUrl,
+          youtubeUrl: (parsed && parsed.youtubeUrl) || DEFAULT_CONFIG.youtubeUrl,
+          tasks: (parsed && Array.isArray(parsed.tasks) && parsed.tasks.length > 0)
+            ? parsed.tasks
+            : cloneDefault().tasks
+        };
       }
 
       function cloneDefault() {
@@ -635,10 +648,52 @@
         } catch (e) {}
       }
 
-      function saveConfigToStorage() {
+      function saveConfigToLocal() {
         try {
           localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
         } catch (e) {}
+      }
+
+      async function fetchRemoteConfig() {
+        try {
+          const res = await fetch(JSONBIN_URL + "/latest", {
+            method: "GET",
+            headers: {
+              "X-Master-Key": JSONBIN_MASTER_KEY
+            },
+            cache: "no-store"
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.record) {
+            config = normalizeConfig(data.record);
+            saveConfigToLocal();
+            completedTaskIds = completedTaskIds.filter(function (id) {
+              return config.tasks.some(function (t) {
+                return t.id === id;
+              });
+            });
+            saveCompletedTasks();
+            renderPortal();
+          }
+        } catch (e) {
+          // নেটওয়ার্ক সমস্যা হলে লোকাল বা ডিফল্ট কনফিগ দেখাবে
+        }
+      }
+
+      async function saveRemoteConfig(newConfig) {
+        const res = await fetch(JSONBIN_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": JSONBIN_MASTER_KEY
+          },
+          body: JSON.stringify(newConfig)
+        });
+        if (!res.ok) {
+          throw new Error("Server update failed");
+        }
+        return await res.json();
       }
 
       function openUrl(url) {
@@ -960,17 +1015,35 @@
         renderTaskEditors();
       });
 
-      document.getElementById("saveAdminBtn").addEventListener("click", function () {
+      document.getElementById("saveAdminBtn").addEventListener("click", async function () {
+        const saveBtn = document.getElementById("saveAdminBtn");
+        const statusEl = document.getElementById("adminStatus");
+
         collectEditorsIntoConfig();
-        saveConfigToStorage();
-        completedTaskIds = completedTaskIds.filter(function (id) {
-          return config.tasks.some(function (t) {
-            return t.id === id;
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+        statusEl.style.color = "#38bdf8";
+        statusEl.textContent = "সবার জন্য আপডেট সেভ হচ্ছে...";
+
+        try {
+          await saveRemoteConfig(config);
+          saveConfigToLocal();
+          completedTaskIds = completedTaskIds.filter(function (id) {
+            return config.tasks.some(function (t) {
+              return t.id === id;
+            });
           });
-        });
-        saveCompletedTasks();
-        renderPortal();
-        document.getElementById("adminStatus").textContent = "পরিবর্তনগুলো সেভ করা হয়েছে!";
+          saveCompletedTasks();
+          renderPortal();
+          statusEl.style.color = "#75b798";
+          statusEl.textContent = "সফলভাবে সেভ হয়েছে! এখন সবার কাছেই নতুন লিংক দেখাবে।";
+        } catch (err) {
+          statusEl.style.color = "#fca5a5";
+          statusEl.textContent = "সেভ হয়নি! ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।";
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Apply Changes";
+        }
       });
 
       document.getElementById("resetAdminBtn").addEventListener("click", function () {
@@ -980,10 +1053,12 @@
         });
         saveCompletedTasks();
         renderPortal();
+        document.getElementById("adminStatus").style.color = "#75b798";
         document.getElementById("adminStatus").textContent = "টাস্ক প্রোগ্রেস রিসেট করা হয়েছে।";
       });
 
       renderPortal();
+      fetchRemoteConfig();
     })();
   </script>
 </body>

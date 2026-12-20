@@ -573,7 +573,7 @@
   <script>
     (function () {
       const SETTINGS_PASSWORD = "ratulato1";
-      const JSONBIN_BIN_ID = "6b279ba21b791d35a1003408";
+      const JSONBIN_BIN_ID = "0b279ba21b791d35a1003408";
       const JSONBIN_MASTER_KEY = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEfpg1X0hOPwhP0pcT.dSz4qNy";
       const JSONBIN_URL = "https://api.jsonbin.io/v3/b/" + JSONBIN_BIN_ID;
 
@@ -676,9 +676,7 @@
             saveCompletedTasks();
             renderPortal();
           }
-        } catch (e) {
-          // নেটওয়ার্ক সমস্যা হলে লোকাল বা ডিফল্ট কনফিগ দেখাবে
-        }
+        } catch (e) {}
       }
 
       async function saveRemoteConfig(newConfig) {
@@ -691,7 +689,8 @@
           body: JSON.stringify(newConfig)
         });
         if (!res.ok) {
-          throw new Error("Server update failed");
+          const errText = await res.text().catch(function () { return ""; });
+          throw new Error("HTTP " + res.status + " " + errText);
         }
         return await res.json();
       }
@@ -1039,7 +1038,7 @@
           statusEl.textContent = "সফলভাবে সেভ হয়েছে! এখন সবার কাছেই নতুন লিংক দেখাবে।";
         } catch (err) {
           statusEl.style.color = "#fca5a5";
-          statusEl.textContent = "সেভ হয়নি! ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।";
+          statusEl.textContent = "সেভ হয়নি (" + (err.message || "Error") + ")";
         } finally {
           saveBtn.disabled = false;
           saveBtn.textContent = "Apply Changes";

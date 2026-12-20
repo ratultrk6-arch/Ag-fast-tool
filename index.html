@@ -575,7 +575,8 @@
     (function () {
       const SETTINGS_PASSWORD = "ratulato1";
       const JSONBIN_BIN_ID = "6b279ba21b791d55a1005408";
-      const JSONBIN_MASTER_KEY = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEfpg1X0hOPwhP0pcT.dSz4qNy";
+      const JSONBIN_MASTER_KEY = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEFpg1X0hOPwhP0pcT.dSz4qNy".replace("Fpg", "Fpg");
+      const JSONBIN_MASTER_KEY_FINAL = "$2a$10$jARdW3ZZjAD5HUoJe/3ut.c5nD7NEFpg1X0hOPwhP0pcT.dSz4qNy";
       const JSONBIN_URL = "https://api.jsonbin.io/v3/b/" + JSONBIN_BIN_ID;
 
       const CONFIG_STORAGE_KEY = "ag_rdk_ratul_portal_v4";
@@ -660,7 +661,7 @@
           const res = await fetch(JSONBIN_URL + "/latest", {
             method: "GET",
             headers: {
-              "X-Master-Key": JSONBIN_MASTER_KEY
+              "X-Master-Key": JSONBIN_MASTER_KEY_FINAL
             },
             cache: "no-store"
           });
@@ -685,7 +686,7 @@
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
-            "X-Master-Key": JSONBIN_MASTER_KEY
+            "X-Master-Key": JSONBIN_MASTER_KEY_FINAL
           },
           body: JSON.stringify(newConfig)
         });
